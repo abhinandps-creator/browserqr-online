@@ -15,4 +15,4 @@ Allow: /
 User-agent: *
 Allow: /
 Disallow: /404
-Sitemap: https://browserqr.online/sitemap.xml
+Sitemap: https://browserqr.online/sitemap-index.xml
