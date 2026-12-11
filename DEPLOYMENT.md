@@ -1,37 +1,43 @@
 # Deployment guide
 
-## Cloudflare Pages (recommended)
+## Current project status
 
-1. Upload the complete project source tree to this repository. The repository scaffold alone is not yet a deployable app.
-2. In Cloudflare Dashboard, open **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-3. Authorize GitHub if prompted and choose `abhinandps-creator/browserqr-online`.
-4. Set the production branch to `main`.
-5. Use build command `npm run build` and output directory `dist`.
-6. Set the Node.js version to 22 where available.
-7. Start the deployment. Once successful, add `browserqr.online` and `www.browserqr.online` as custom domains in the Pages project and follow Cloudflare's DNS instructions.
+The source tree is now in the expected Astro layout. GitHub Actions has passed the unit tests, Astro diagnostics, and production build. Cloudflare deployment is configured but remains gated until you add the required repository settings.
 
 ## Cloudflare Workers Static Assets
 
-After the source is uploaded and the build succeeds:
+The repository is configured for a Cloudflare Worker named `browserqr-online` with static assets generated into `dist/`.
+
+To enable automatic deployment:
+
+1. In Cloudflare Dashboard, open **Workers & Pages** and copy your Account ID.
+2. Create a Cloudflare API token with permission to edit Workers Scripts for the account.
+3. In GitHub, open **Settings → Secrets and variables → Actions** for this repository.
+4. Add repository secret `CLOUDFLARE_API_TOKEN` with the token value.
+5. Add repository secret `CLOUDFLARE_ACCOUNT_ID` with the Cloudflare Account ID.
+6. Under **Variables**, add `CLOUDFLARE_DEPLOY_ENABLED` with value `true`.
+
+After these are configured, pushes to `main` run the build and deploy the Worker. Pull requests run the validation build only. Never commit API tokens or account secrets to the repository.
+
+## Manual deployment
 
 ```bash
 npm install
+npm run check:unit
+npm run check
 npm run build
 npx wrangler login
 npx wrangler deploy
 ```
 
-The `wrangler.jsonc` file configures `dist/` as the static asset directory.
+## Custom domain
 
-## GitHub Actions
+After the first successful Worker deployment, open the Worker in Cloudflare Dashboard and add `browserqr.online` and `www.browserqr.online` as custom domains. Complete any DNS instructions Cloudflare displays, then verify HTTPS and all routes.
 
-Do not configure production deployment secrets until the source files are present and the CI build passes. If you later add a deployment workflow, use GitHub Actions secrets for credentials; never commit API tokens or account secrets to the repository.
+## Build settings
 
-## First deployment checklist
-
-- [ ] Upload all source files from the project ZIP, keeping `package.json` at repository root.
-- [ ] Run `npm install` and commit the generated `package-lock.json`.
-- [ ] Verify `npm run test`, `npm run check` and `npm run build`.
-- [ ] Connect the repository to Cloudflare Pages.
-- [ ] Verify the production URL and all SEO routes.
-- [ ] Add the custom domain and verify HTTPS.
+- Node.js: 22
+- Build command: `npm run build`
+- Static output: `dist/`
+- Worker entry point: `src/worker.js`
+- Static asset binding: `ASSETS`
