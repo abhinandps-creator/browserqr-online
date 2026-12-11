@@ -3,10 +3,18 @@ import preact from '@astrojs/preact';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
+const site = 'https://browserqr.online';
+
 export default defineConfig({
-  site: 'https://browserqr.online',
+  site,
   output: 'static',
-  integrations: [preact(), tailwind(), sitemap()],
+  integrations: [
+    preact(),
+    tailwind(),
+    sitemap({
+      filter: (page) => !page.endsWith('/404.html'),
+    }),
+  ],
   build: { inlineStylesheets: 'always' },
   vite: {
     build: { cssCodeSplit: false },
