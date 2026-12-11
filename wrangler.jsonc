@@ -3,9 +3,13 @@
   "name": "browserqr-online",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-11",
+  "routes": [
+    { "pattern": "browserqr.online/*", "zone_name": "browserqr.online" },
+    { "pattern": "www.browserqr.online/*", "zone_name": "browserqr.online" }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
-    "run_worker_first": false
+    "run_worker_first": true
   }
 }
