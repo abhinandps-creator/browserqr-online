@@ -58,6 +58,16 @@ for (const file of ['sitemap-index.xml', 'sitemap-0.xml']) {
   }
 }
 
+
+const worker = await readFile(path.resolve('src/worker.js'), 'utf8').catch(() => '');
+if (!worker.includes("url.pathname === '/sitemap.xml'") || !worker.includes("url.pathname = '/sitemap-index.xml'")) {
+  missing.push({ from: 'src/worker.js', target: '/sitemap.xml', reason: 'legacy sitemap redirect is not configured' });
+}
+const wrangler = await readFile(path.resolve('wrangler.jsonc'), 'utf8').catch(() => '');
+for (const host of ['browserqr.online/*', 'www.browserqr.online/*']) {
+  if (!wrangler.includes(host)) missing.push({ from: 'wrangler.jsonc', target: host, reason: 'canonical hostname route is missing' });
+}
+
 const robots = await readFile(path.join(root, 'robots.txt'), 'utf8').catch(() => '');
 if (!robots.includes('Sitemap: https://browserqr.online/sitemap-index.xml')) {
   missing.push({ from: 'robots.txt', target: 'sitemap-index.xml', reason: 'robots.txt sitemap declaration missing or incorrect' });
