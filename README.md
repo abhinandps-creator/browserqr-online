@@ -1,6 +1,10 @@
 # BrowserQR.online
 
-A static Astro + Preact QR code and barcode studio. QR generation, barcode rendering, CSV processing, scanning and exports happen in the browser. The app does not require a runtime API, account service, or server-side code-generation endpoint.
+A static Astro + Preact QR code and barcode studio. QR generation, barcode rendering, CSV processing, scanning and exports are designed to run in the browser. The app does not require a runtime API, account service, or server-side code-generation endpoint.
+
+**Project creator:** Abhinand PS — AI Expert & Software Developer.  
+**Support:** helloabhinandpsblog@gmail.com  
+**Creator profile:** https://www.quickresumemaker.online/about/
 
 ## Requirements
 
@@ -11,35 +15,14 @@ A static Astro + Preact QR code and barcode studio. QR generation, barcode rende
 
 ```bash
 npm install
+npm run check:unit
 npm run check
 npm run build
+npm run check:routes
 npm run preview
 ```
 
-Astro writes the static site to `dist/`. The project pins its direct dependency versions in `package.json`. `npm install` creates `package-lock.json`. Commit the generated lockfile after the first successful install; then CI can use `npm ci` for fully reproducible dependency resolution.
-
-## GitHub
-
-Create an empty GitHub repository named `browserqr-online`, then from this directory run:
-
-```bash
-git init
-git add .
-git commit -m "Build BrowserQR.online static QR and barcode studio"
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/browserqr-online.git
-git push -u origin main
-```
-
-## Cloudflare Pages (Git integration)
-
-1. In Cloudflare, open **Workers & Pages** and choose **Create application → Pages → Connect to Git**.
-2. Select the `browserqr-online` repository and production branch `main`.
-3. Set framework preset to **Astro** (or leave it as None if the UI does not list it).
-4. Build command: `npm run build`.
-5. Build output directory: `dist`.
-6. Node version: `22` (set `NODE_VERSION=22` if needed).
-7. Deploy. Add `browserqr.online` and `www` custom domains in the Pages project and configure DNS as Cloudflare instructs.
+Astro writes the static site to `dist/`. The route audit checks local href and src targets in generated HTML. The project pins direct dependency versions in `package.json`; commit a generated `package-lock.json` after a successful npm install so CI can use reproducible `npm ci` installs.
 
 ## Cloudflare Workers Static Assets
 
@@ -51,11 +34,7 @@ npm run build
 npx wrangler deploy
 ```
 
-Authenticate Wrangler using `npx wrangler login` first. The Worker entry point forwards requests to the static asset binding; QR/barcode creation remains client-side.
-
-## Build validation status
-
-The GitHub Actions pipeline has successfully completed `npm run check:unit`, `npm run check`, and `npm run build`. The Cloudflare deploy job is intentionally gated until the required Cloudflare credentials and repository variable are configured.
+Authenticate Wrangler using `npx wrangler login` first. The GitHub Actions deploy job is intentionally gated until Cloudflare credentials and the `CLOUDFLARE_DEPLOY_ENABLED=true` repository variable are configured. Do not commit API tokens.
 
 ## Routes
 
@@ -69,26 +48,29 @@ The GitHub Actions pipeline has successfully completed `npm run check:unit`, `np
 - `/code-128-barcode-generator`
 - `/bulk-qr-code-generator`
 - `/qr-code-scanner`
-- `/about`, `/privacy-policy`, `/terms`
+- `/about`, `/contact`, `/privacy-policy`, `/terms`
 
 ## Client-side capabilities
 
-- `qr-code-styling`: QR dots, corners, gradients, logo and SVG/PNG output
-- `jsbarcode`: retail and logistics barcode symbologies
-- `papaparse` + `jszip` + `file-saver`: local CSV-to-SVG-ZIP exports (up to 2,000 rows)
-- `jspdf`: A4 poster PDFs
-- `jsqr` and `BarcodeDetector` where supported: image and camera scanning
-- `localStorage`: optional local history, at most 25 recent payloads
+- QR styling, optional logo, SVG/PNG export and A4 PDF posters
+- EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF-14 and ISBN barcode formats
+- CSV-to-SVG-ZIP exports (up to 2,000 rows)
+- Camera and image scanning using BarcodeDetector where supported and jsQR fallback
+- Optional local history, at most 25 recent payloads
+
+## SEO, privacy and advertising notes
+
+- Sitemap generation is provided by `@astrojs/sitemap`; `robots.txt` points crawlers to the sitemap index.
+- `llms.txt` and `llms-full.txt` describe the actual product and canonical routes; these files do not guarantee AI search visibility.
+- HTML responses are configured to revalidate while versioned static assets use long-lived immutable caching.
+- The privacy policy explains browser-local processing, hosting logs and possible third-party advertising technologies if advertising is enabled.
+- No AdSense publisher ID or approval is assumed. Add Google-provided code and an accurate `ads.txt` entry only after receiving publisher account details and following the current publisher setup instructions.
+- Search ranking, indexing, traffic and AdSense approval are controlled by external providers and cannot be guaranteed.
 
 ## Important implementation notes
 
-- Static QR means the payload is stored in the code. The destination can still become unavailable or change. BrowserQR does not provide a redirect manager or analytics.
+- Static QR means the payload is stored in the code. The destination can still become unavailable or change. BrowserQR does not provide a redirect manager or scan analytics.
 - A logo can reduce scan reliability even with error correction H. Test the final printed code on multiple phones.
 - WCAG contrast ratio is a helpful contrast signal, not a camera-readability guarantee.
-- Camera access needs HTTPS (or localhost) and explicit user permission. `BarcodeDetector` is not available in every browser; jsQR is the fallback.
+- Camera access needs HTTPS (or localhost) and explicit user permission.
 - Barcode creation does not assign licensed GTINs. Obtain identifiers from GS1 or the required standards authority.
-- The site does not promise a Lighthouse score. Measure the deployed build on target devices and optimize based on actual lab and field data.
-
-## Font
-
-Inter Variable is bundled from `@fontsource-variable/inter` during the build. It is served from the generated local asset bundle; no Google Fonts CDN request is made.
