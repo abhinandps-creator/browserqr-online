@@ -51,17 +51,11 @@ npm run build
 npx wrangler deploy
 ```
 
-Authenticate Wrangler using `npx wrangler login` first. This is a static-asset deployment; there is no worker request handler or server-side QR API.
+Authenticate Wrangler using `npx wrangler login` first. The Worker entry point forwards requests to the static asset binding; QR/barcode creation remains client-side.
 
 ## Build validation status
 
-The source JavaScript utility modules have been syntax-checked with Node.js. A full Astro type-check and production build require installing dependencies from npm. If your environment cannot access the npm registry, run these commands once network access is available and commit the generated `package-lock.json`:
-
-```bash
-npm install
-npm run check
-npm run build
-```
+The GitHub Actions pipeline has successfully completed `npm run check:unit`, `npm run check`, and `npm run build`. The Cloudflare deploy job is intentionally gated until the required Cloudflare credentials and repository variable are configured.
 
 ## Routes
 
