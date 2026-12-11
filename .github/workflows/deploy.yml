@@ -40,6 +40,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm install --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: browserqr-static-site
+          path: dist/
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
