@@ -64,7 +64,7 @@ export function validateBarcode(value, format) {
     return { valid, message: valid ? 'Valid check digit.' : `Invalid check digit. Expected ${checksum(raw.slice(0, -1))}.` };
   }
 
-  if (format === 'Code 39' && !/^[0-9A-Z .\\-$/+%]+$/.test(raw)) return { valid: false, message: 'Code 39 supports uppercase A–Z, digits and . - $ / + % space.' };
+  if (format === 'Code 39' && !/^[0-9A-Z .\/$+%-]+$/.test(raw)) return { valid: false, message: 'Code 39 supports uppercase A–Z, digits and . - $ / + % space.' };
   if (format === 'Code 128' && !/^[\\x20-\\x7E]+$/.test(raw)) return { valid: false, message: 'Code 128 input must contain printable ASCII characters.' };
   return { valid: true, message: 'Input looks valid.' };
 }
