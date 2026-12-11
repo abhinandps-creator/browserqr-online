@@ -1,18 +1,18 @@
 # BrowserQR.online — complete product guide
 
-BrowserQR.online is an all-client-side static QR code and retail barcode studio. It is designed as a static Astro site and can be hosted on Cloudflare Pages or Workers Static Assets. There is no application backend, user account, dynamic QR redirect service, or analytics integration in the application code.
+BrowserQR.online is a free browser-based static QR code and retail barcode studio. The site is built with Astro and Preact for static hosting. Core code generation, scanning and file processing are designed to run locally in the visitor's browser. There is no dynamic QR redirect service or user account system.
 
-## Static QR codes
-The generator supports website URLs, Wi-Fi network credentials, vCard contact cards, UPI payment URIs, WhatsApp click-to-chat URLs, SMS, email, iCalendar events, GPS geo URIs, EPC/SEPA payment payloads, Bitcoin/Ethereum addresses and plain text. Static means the encoded payload does not change after export. To change it, create and distribute a new code.
+## QR code formats
+The generator supports website URLs, Wi-Fi network credentials, vCard contact cards, UPI payment URIs, WhatsApp click-to-chat URLs, SMS, email, iCalendar events, GPS geo URIs, EPC/SEPA payment payloads, Bitcoin/Ethereum addresses and plain text. Static means the payload does not change after export. To update it, create and distribute a new QR code.
 
 ## Barcode symbologies
-EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF-14 and ISBN/EAN-13 encoding are provided through JsBarcode. Check-digit and length validation is included for common fixed-length retail formats.
+EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF-14 and ISBN/EAN-13 encoding are provided through JsBarcode. Check-digit and length validation is included for common fixed-length retail formats. Barcode rendering does not provide a licensed GTIN or product identifier; obtain identifiers from GS1 or the relevant standards authority.
 
 ## Customization and exports
-QR styling includes dot shapes, eye shapes, colors, gradients and an optional center image. PNG and SVG exports are supported. A camera/image scanner and a local decode check help verify codes; device support and camera permissions vary by browser. PDF print sheets and a CSV-to-ZIP workflow are provided in the client application.
+QR styling includes dot shapes, corner styles, colors, gradients and an optional center image. PNG and SVG exports are supported. A camera/image scanner and a local decode check help verify codes; device support and camera permissions vary by browser. A4 PDF print sheets and a CSV-to-ZIP workflow are provided in the client application, with bulk processing capped at 2,000 rows.
 
-## Privacy
-Payloads and files are handled in browser memory. The optional recent-code vault stores data on the local device only. Clearing site storage removes this local history. The site cannot promise a static QR will remain available if the destination encoded inside it goes offline or changes. A printed static QR code itself has no expiry date imposed by BrowserQR.
+## Privacy and safety
+Payloads and selected files are processed in browser memory. The optional recent-code vault stores data in local browser storage. Hosting providers may process technical connection and security logs. If third-party advertising is enabled, advertising providers may use cookies or similar technologies as described in the privacy policy. A static QR can be read by anyone with a scanner; do not encode passwords or confidential information in a public QR image.
 
 ## Canonical pages
 https://browserqr.online/
@@ -26,5 +26,11 @@ https://browserqr.online/code-128-barcode-generator
 https://browserqr.online/bulk-qr-code-generator
 https://browserqr.online/qr-code-scanner
 https://browserqr.online/about
+https://browserqr.online/contact
 https://browserqr.online/privacy-policy
 https://browserqr.online/terms
+
+## Project and support
+Project creator: Abhinand PS, AI Expert & Software Developer.
+Support email: helloabhinandpsblog@gmail.com
+Creator profile: https://www.quickresumemaker.online/about/
