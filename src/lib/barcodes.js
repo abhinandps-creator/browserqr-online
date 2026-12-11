@@ -29,7 +29,7 @@ function expandUpce(value) {
     manufacturer = a + b + c + d + e;
     product = '0000' + f;
   }
-  return ns + manufacturer.padEnd(5, '0').slice(0, 5) + product.padStart(5, '0').slice(-5);
+  return ns + manufacturer + product;
 }
 
 export function validateBarcode(value, format) {
