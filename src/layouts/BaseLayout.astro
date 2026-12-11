@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
-const { title = 'Free QR Code Generator & Barcode Studio', description = 'Create free static QR codes and retail barcodes privately in your browser. No account, tracking or expiry.', canonical = Astro.url.href, page = 'home' } = Astro.props;
+const { title = 'Free QR Code Generator & Barcode Studio', description = 'Create free static QR codes and retail barcodes privately in your browser. No account required.', canonical = Astro.url.href } = Astro.props;
 const fullTitle = title.includes('BrowserQR') ? title : `${title} | BrowserQR.online`;
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', '@id': 'https://browserqr.online/#website', url: 'https://browserqr.online/', name: 'BrowserQR.online' },
-    { '@type': 'WebApplication', '@id': 'https://browserqr.online/#app', name: 'BrowserQR.online', url: 'https://browserqr.online/', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern browser with JavaScript enabled', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, featureList: 'Static QR code generation, retail barcode generation, CSV bulk export, local QR scanning, PDF print tools' }
+    { '@type': 'WebSite', '@id': 'https://browserqr.online/#website', url: 'https://browserqr.online/', name: 'BrowserQR.online', publisher: { '@id': 'https://browserqr.online/#publisher' } },
+    { '@type': 'Person', '@id': 'https://browserqr.online/#publisher', name: 'Abhinand PS', url: 'https://www.quickresumemaker.online/about/', jobTitle: 'AI Expert & Software Developer' },
+    { '@type': 'WebApplication', '@id': 'https://browserqr.online/#app', name: 'BrowserQR.online', url: 'https://browserqr.online/', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern browser with JavaScript enabled', creator: { '@id': 'https://browserqr.online/#publisher' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, featureList: 'Static QR code generation, retail barcode generation, CSV bulk export, local QR scanning, PDF print tools' }
   ]
 };
 ---
@@ -17,6 +18,8 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="author" content="Abhinand PS" />
+    <meta name="color-scheme" content="light" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -49,11 +52,27 @@ const schema = {
     </header>
     <main id="main"><slot /></main>
     <footer style="border-top:1px solid #eaecf0;background:#fff;margin-top:80px">
-      <div class="container" style="padding:34px 0;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
-        <div><a href="/" style="font-weight:800;letter-spacing:-.03em">BrowserQR<span style="color:#635bff">.</span></a><p class="muted" style="font-size:12px;margin:7px 0 0">Free static codes. Private by design.</p></div>
-        <nav aria-label="Footer navigation" style="display:flex;gap:18px;flex-wrap:wrap"><a class="footer-link" href="/about">About</a><a class="footer-link" href="/privacy-policy">Privacy</a><a class="footer-link" href="/terms">Terms</a><a class="footer-link" href="/barcode-generator">Barcode studio</a></nav>
-        <p class="muted" style="font-size:12px;margin:0">© {new Date().getFullYear()} BrowserQR.online</p>
+      <div class="container" style="padding:34px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px;align-items:start">
+        <div>
+          <a href="/" style="font-weight:800;letter-spacing:-.03em">BrowserQR<span style="color:#635bff">.</span></a>
+          <p class="muted" style="font-size:12px;margin:7px 0 0">Free static codes. Private by design.</p>
+          <p style="font-size:12px;line-height:1.7;margin:12px 0 0">Built by <a href="https://www.quickresumemaker.online/about/" target="_blank" rel="noopener noreferrer">Abhinand PS</a> · AI Expert &amp; Software Developer · In love with technology.</p>
+        </div>
+        <div>
+          <strong style="font-size:13px">Explore</strong>
+          <nav aria-label="Tool navigation" style="display:grid;gap:9px;margin-top:12px">
+            <a class="footer-link" href="/">QR generator</a><a class="footer-link" href="/wifi-qr-code-generator">Wi-Fi QR</a><a class="footer-link" href="/vcard-qr-code-generator">vCard QR</a><a class="footer-link" href="/upi-qr-code-generator">UPI QR</a><a class="footer-link" href="/whatsapp-qr-code-generator">WhatsApp QR</a><a class="footer-link" href="/barcode-generator">Barcode studio</a><a class="footer-link" href="/bulk-qr-code-generator">Bulk QR tools</a><a class="footer-link" href="/qr-code-scanner">QR scanner</a>
+          </nav>
+        </div>
+        <div>
+          <strong style="font-size:13px">Information</strong>
+          <nav aria-label="Information and legal navigation" style="display:grid;gap:9px;margin-top:12px">
+            <a class="footer-link" href="/about">About</a><a class="footer-link" href="/contact">Contact</a><a class="footer-link" href="/privacy-policy">Privacy policy</a><a class="footer-link" href="/terms">Terms of use</a>
+          </nav>
+          <p style="font-size:12px;margin:14px 0 0">Support: <a href="mailto:helloabhinandpsblog@gmail.com">helloabhinandpsblog@gmail.com</a></p>
+        </div>
       </div>
+      <div class="container" style="padding:14px 0;border-top:1px solid #f0f1f3"><p class="muted" style="font-size:12px;margin:0">© {new Date().getFullYear()} BrowserQR.online. All rights reserved.</p></div>
     </footer>
   </body>
 </html>
