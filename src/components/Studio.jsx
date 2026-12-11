@@ -87,7 +87,7 @@ export default function Studio({ initialMode = 'url', compact = false }) {
     if (!barcodeValidation.valid) { setBarcodeError(barcodeValidation.message); return; }
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     try {
-      const format = barcodeFormat === 'ISBN' ? 'EAN13' : barcodeFormat.replace('-', '');
+      const format = ({ 'EAN-13': 'EAN13', 'EAN-8': 'EAN8', 'UPC-A': 'UPC', 'UPC-E': 'UPCE', 'ITF-14': 'ITF14', 'Code 128': 'CODE128', 'Code 39': 'CODE39', ISBN: 'EAN13' })[barcodeFormat];
       JsBarcode(svg, normalizedBarcode, { format, lineColor: '#101828', background: '#ffffff', width: barcodeWidth, height: barcodeHeight, margin: barcodeMargin, fontSize: barcodeFontSize, displayValue: barcodeText, valid: (valid) => { if (!valid) setBarcodeError('The encoder rejected this input.'); } });
       barcodeHost.current.append(svg);
     } catch (e) { setBarcodeError(e.message || 'Could not render this barcode.'); }
@@ -212,7 +212,7 @@ export default function Studio({ initialMode = 'url', compact = false }) {
         {barcodeError && <p class="danger" role="alert" style="font-size:13px">{barcodeError}</p>}
       </div>
       <aside class="surface tool-side" style="padding:22px;position:sticky;top:88px">
-        <p class="eyebrow" style="margin:0 0 14px">Live preview</p><div style="min-height:180px;display:grid;place-items:center;overflow:auto"><div ref={barcodeHost} aria-label="Generated barcode preview" /></div>
+        <p class="eyebrow" style="margin:0 0 14px">Live preview</p><div style="min-height:180px;display:grid;place-items:center;overflow:auto"><div class="barcode-preview" ref={barcodeHost} role="img" aria-label="Generated barcode preview" /></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-primary" onClick={() => exportBarcode('svg')} disabled={!barcodeValidation.valid}>Download SVG</button><button class="btn" onClick={() => exportBarcode('png')} disabled={!barcodeValidation.valid}>Download PNG</button></div>
         <p class="muted" style="font-size:12px;line-height:1.6;margin-top:14px">ISBN is encoded using EAN-13. Always verify retail barcode dimensions and quiet zones against your retailer or GS1 requirements before printing.</p>
       </aside>
