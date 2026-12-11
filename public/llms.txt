@@ -1,6 +1,6 @@
 # BrowserQR.online
 
-> BrowserQR.online is a free, browser-based QR code and retail barcode studio. Code generation and scanning happen locally in the user's browser; no account or server-side generation API is required.
+> BrowserQR.online is a free, browser-based QR code and retail barcode studio. Code generation and scanning are designed to run locally in the user's browser; no account or server-side generation API is required.
 
 ## Main tools
 - [QR code generator](https://browserqr.online/): create static QR codes for URLs, Wi-Fi, contact cards, UPI, WhatsApp, SMS, email, calendar events, GPS locations, SEPA transfers, crypto wallets and plain text.
@@ -14,13 +14,16 @@
 - [Bulk QR generator](https://browserqr.online/bulk-qr-code-generator): make a ZIP of code files from a local CSV.
 - [QR code scanner](https://browserqr.online/qr-code-scanner): decode images or use a supported camera.
 
-## Privacy
-The site does not require an account, and payload generation is performed in-browser. User-provided content, images and CSV files are processed in local browser memory. Optional recent history is stored in the browser's local storage. Do not encode secrets in a QR code: anyone who scans a static code can read its payload.
+## Privacy and safety
+Payload generation and selected-file processing are performed in-browser. Optional recent history is stored in browser local storage. Hosting providers may process technical connection and security logs. If third-party advertising is enabled, advertising providers may use cookies or similar technologies as described in the privacy policy. Do not encode secrets in a QR code: anyone who scans a static code can read its payload.
 
 ## Output formats
 QR codes: SVG and PNG. Barcodes: SVG and PNG. Print documents: PDF. Bulk exports: ZIP.
 
-## About
+## About and support
 - [About BrowserQR](https://browserqr.online/about)
+- [Contact and support](https://browserqr.online/contact)
 - [Privacy policy](https://browserqr.online/privacy-policy)
 - [Terms](https://browserqr.online/terms)
+- Support email: helloabhinandpsblog@gmail.com
+- Built by Abhinand PS, AI Expert & Software Developer.
