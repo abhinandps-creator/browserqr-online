@@ -1,0 +1,26 @@
+# BrowserQR.online
+
+> BrowserQR.online is a free, browser-based QR code and retail barcode studio. Code generation and scanning happen locally in the user's browser; no account or server-side generation API is required.
+
+## Main tools
+- [QR code generator](https://browserqr.online/): create static QR codes for URLs, Wi-Fi, contact cards, UPI, WhatsApp, SMS, email, calendar events, GPS locations, SEPA transfers, crypto wallets and plain text.
+- [Wi-Fi QR generator](https://browserqr.online/wifi-qr-code-generator): encode a Wi-Fi network name, password and security type.
+- [vCard QR generator](https://browserqr.online/vcard-qr-code-generator): create a QR containing a vCard contact.
+- [UPI QR generator](https://browserqr.online/upi-qr-code-generator): create a UPI payment URI.
+- [WhatsApp QR generator](https://browserqr.online/whatsapp-qr-code-generator): create a click-to-chat QR code.
+- [Barcode generator](https://browserqr.online/barcode-generator): render common retail and logistics symbologies.
+- [EAN-13 barcode generator](https://browserqr.online/ean-13-barcode-generator): validate and render EAN-13.
+- [Code 128 barcode generator](https://browserqr.online/code-128-barcode-generator): render Code 128.
+- [Bulk QR generator](https://browserqr.online/bulk-qr-code-generator): make a ZIP of code files from a local CSV.
+- [QR code scanner](https://browserqr.online/qr-code-scanner): decode images or use a supported camera.
+
+## Privacy
+The site does not require an account, and payload generation is performed in-browser. User-provided content, images and CSV files are processed in local browser memory. Optional recent history is stored in the browser's local storage. Do not encode secrets in a QR code: anyone who scans a static code can read its payload.
+
+## Output formats
+QR codes: SVG and PNG. Barcodes: SVG and PNG. Print documents: PDF. Bulk exports: ZIP.
+
+## About
+- [About BrowserQR](https://browserqr.online/about)
+- [Privacy policy](https://browserqr.online/privacy-policy)
+- [Terms](https://browserqr.online/terms)

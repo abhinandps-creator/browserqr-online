@@ -1,0 +1,8 @@
+---
+const { steps = [] } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to create a static QR code with BrowserQR.online', step: steps.map((step, index) => ({ '@type': 'HowToStep', position: index + 1, name: step.title, text: step.text })) };
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+  {steps.map((step, i) => <div class="surface" style="padding:18px"><span class="pill">Step 0{i + 1}</span><h3 style="font-size:15px;margin:14px 0 6px">{step.title}</h3><p class="muted" style="font-size:13px;line-height:1.65;margin:0">{step.text}</p></div>)}
+</div>

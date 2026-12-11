@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+const { title = 'Free QR Code Generator & Barcode Studio', description = 'Create free static QR codes and retail barcodes privately in your browser. No account, tracking or expiry.', canonical = Astro.url.href, page = 'home' } = Astro.props;
+const fullTitle = title.includes('BrowserQR') ? title : `${title} | BrowserQR.online`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': 'https://browserqr.online/#website', url: 'https://browserqr.online/', name: 'BrowserQR.online' },
+    { '@type': 'WebApplication', '@id': 'https://browserqr.online/#app', name: 'BrowserQR.online', url: 'https://browserqr.online/', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires a modern browser with JavaScript enabled', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, featureList: 'Static QR code generation, retail barcode generation, CSV bulk export, local QR scanning, PDF print tools' }
+  ]
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BrowserQR.online" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header style="background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border-bottom:1px solid #eaecf0;position:sticky;top:0;z-index:30">
+      <div class="container" style="height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+        <a href="/" aria-label="BrowserQR home" style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.04em"><span style="display:grid;place-items:center;width:34px;height:34px;background:#635bff;color:#fff;border-radius:10px;font-size:17px">▦</span>BrowserQR<span style="color:#635bff">.</span></a>
+        <nav aria-label="Main navigation" style="display:flex;align-items:center;gap:22px">
+          <a class="nav-link hide-mobile" href="/">QR generator</a>
+          <a class="nav-link hide-mobile" href="/barcode-generator">Barcodes</a>
+          <a class="nav-link hide-mobile" href="/bulk-qr-code-generator">Bulk tools</a>
+          <a class="nav-link hide-mobile" href="/qr-code-scanner">Scanner</a>
+          <a class="btn btn-primary" href="/#studio" style="padding:8px 12px">Open studio <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer style="border-top:1px solid #eaecf0;background:#fff;margin-top:80px">
+      <div class="container" style="padding:34px 0;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+        <div><a href="/" style="font-weight:800;letter-spacing:-.03em">BrowserQR<span style="color:#635bff">.</span></a><p class="muted" style="font-size:12px;margin:7px 0 0">Free static codes. Private by design.</p></div>
+        <nav aria-label="Footer navigation" style="display:flex;gap:18px;flex-wrap:wrap"><a class="footer-link" href="/about">About</a><a class="footer-link" href="/privacy-policy">Privacy</a><a class="footer-link" href="/terms">Terms</a><a class="footer-link" href="/barcode-generator">Barcode studio</a></nav>
+        <p class="muted" style="font-size:12px;margin:0">© {new Date().getFullYear()} BrowserQR.online</p>
+      </div>
+    </footer>
+  </body>
+</html>

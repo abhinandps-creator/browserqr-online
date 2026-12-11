@@ -1,0 +1,6 @@
+---
+const { items = [] } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: `https://browserqr.online${item.href}` })) };
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<nav aria-label="Breadcrumb" class="container" style="padding:18px 0 0;font-size:12px;color:#667085;display:flex;gap:8px;align-items:center">{items.map((item, index) => <><a href={item.href} style={index === items.length - 1 ? 'color:#344054;font-weight:650' : ''}>{item.name}</a>{index < items.length - 1 && <span aria-hidden="true">/</span>}</>)}</nav>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Studio from '../components/Studio.jsx';
+import HowTo from '../components/HowTo.astro';
+import FAQ from '../components/FAQ.astro';
+const faqs = [
+  { q: 'Is BrowserQR.online really free?', a: 'Yes. QR and barcode generation runs in your browser and does not require an account, paid plan or subscription. Standard static code creation and common exports are available without a usage fee.' },
+  { q: 'Do static QR codes expire?', a: 'A static QR code created here does not have an expiry timer. It stores its payload directly in the pattern. The destination can still stop working if a website, payment address or other encoded service changes.' },
+  { q: 'Are my QR contents uploaded?', a: 'No. The generator encodes the content locally in your browser. Your optional recent-code history is stored in this browser on this device. Avoid encoding passwords or other sensitive information in a public QR code.' },
+  { q: 'Can I add a logo to my QR code?', a: 'Yes. Upload a small PNG, SVG or WebP logo. The generator raises error correction to H when a logo is selected. Logos can still reduce scan reliability, so test the exported code before printing.' },
+  { q: 'What is the difference between static and dynamic QR codes?', a: 'A static QR stores the final payload and does not depend on a redirect service. A dynamic QR usually points to a provider-managed redirect that can be edited or tracked and may require an active subscription.' },
+  { q: 'Can I download a vector QR code?', a: 'Yes. Download SVG for resolution-independent vector artwork or PNG at sizes from 512 to 4,000 pixels. The print studio also creates an A4 PDF poster.' },
+  { q: 'Can I generate QR codes in bulk?', a: 'Yes. Upload a CSV with a text, url, content or payload column. Up to 2,000 non-empty rows are processed in the browser and packaged as SVG files in a ZIP archive.' },
+  { q: 'Will every phone scan every generated QR code?', a: 'No tool can guarantee universal scanning across all devices, print quality, lighting and camera apps. Use dark-on-light contrast, a clear quiet zone and the built-in verifier, then test a printed sample with several phones.' },
+];
+const steps = [
+  { title: 'Choose a QR type', text: 'Select a website, Wi-Fi, contact, payment or other payload type and enter the details.' },
+  { title: 'Style and verify', text: 'Adjust colors and dot style, then test the code and contrast before you print or share it.' },
+  { title: 'Export and share', text: 'Download an SVG or high-resolution PNG. Your static code is ready to use without an account.' },
+];
+---
+<BaseLayout title="Free QR Code Generator – Create Static QR Codes Online" description="Create free static QR codes for websites, Wi-Fi, vCards, UPI, WhatsApp and more. Customize, scan-test and download SVG or PNG. No account or expiry." canonical="https://browserqr.online/">
+  <section style="background:radial-gradient(ellipse at 70% 10%,#eeedff 0,transparent 38%),linear-gradient(#fff,#f8fafc);padding:76px 0 34px">
+    <div class="container" style="text-align:center;max-width:900px">
+      <span class="pill" style="border-color:#ddd9ff;color:#5148ef;background:#f6f5ff">✦ Free forever · No sign-up · Runs in your browser</span>
+      <h1 style="font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.065em;margin:23px 0 18px;font-weight:820">Your QR code.<br/><span style="color:#635bff">Your rules.</span></h1>
+      <p class="muted" style="font-size:clamp(16px,2vw,19px);line-height:1.7;max-width:660px;margin:0 auto">Create beautiful, permanent static QR codes and retail barcodes. Customize every detail, test before you print, and keep your data on your device.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a href="#studio" class="btn btn-primary" style="padding:13px 18px">Create a free QR code <span aria-hidden="true">→</span></a><a href="/barcode-generator" class="btn" style="padding:13px 18px">Explore barcode studio</a></div>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:#667085;font-size:12px"><span>✓ Static & non-expiring</span><span>✓ No account needed</span><span>✓ Client-side privacy</span><span>✓ SVG + PNG exports</span></div>
+    </div>
+  </section>
+  <Studio client:load />
+  <section class="container" style="padding-top:76px">
+    <div style="max-width:680px;margin:0 auto 26px;text-align:center"><p class="eyebrow">Simple workflow</p><h2 style="font-size:32px;letter-spacing:-.045em;margin:8px 0">From idea to scannable in seconds</h2><p class="muted" style="line-height:1.7">No subscriptions, redirect links or external generator APIs.</p></div>
+    <HowTo steps={steps} />
+  </section>
+  <section class="container" style="padding-top:76px">
+    <div style="max-width:680px;margin:0 auto 26px;text-align:center"><p class="eyebrow">Static vs dynamic</p><h2 style="font-size:30px;letter-spacing:-.04em;margin:8px 0">A code that belongs to you</h2><p class="muted" style="line-height:1.7">Choose the right QR approach for your use case. Static is ideal when the encoded destination should stay fixed.</p></div>
+    <div class="surface" style="overflow:auto"><table style="border-collapse:collapse;width:100%;min-width:580px;font-size:13px"><thead><tr style="background:#f9fafb;text-align:left"><th style="padding:14px 18px">Feature</th><th style="padding:14px 18px;color:#5148ef">BrowserQR static</th><th style="padding:14px 18px">Typical paid dynamic trial</th></tr></thead><tbody>{[['Subscription needed','No','Often required after trial'],['Can the code expire?','No expiry timer on the static code','May depend on subscription'],['Edit destination after printing','No — create a new code','Usually yes, through redirect'],['Scan analytics','Not included','Often included'],['Payload storage','Encoded in the QR itself','Provider redirect URL'],['Privacy','Generated locally in browser','May involve provider account/data']].map((row) => <tr style="border-top:1px solid #eaecf0"><td style="padding:13px 18px;font-weight:650">{row[0]}</td><td style="padding:13px 18px">{row[1]}</td><td style="padding:13px 18px;color:#667085">{row[2]}</td></tr>)}</tbody></table></div>
+  </section>
+  <section class="container" style="padding-top:76px"><div style="max-width:680px;margin:0 auto 26px;text-align:center"><p class="eyebrow">FAQ</p><h2 style="font-size:30px;letter-spacing:-.04em;margin:8px 0">Frequently asked questions</h2></div><FAQ items={faqs} /></section>
+</BaseLayout>

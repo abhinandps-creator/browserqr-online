@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'; import Studio from '../components/Studio.jsx'; import FAQ from '../components/FAQ.astro'; import Breadcrumbs from '../components/Breadcrumbs.astro';
+const faqs=[
+{q:'How many QR codes can I create at once?',a:'The browser-side bulk tool accepts up to 2,000 CSV data rows per upload. Actual processing time depends on your device and the amount of data in each row.'},
+{q:'What CSV columns do I need?',a:'Include a header called text, url, content or payload. The tool uses the first matching column. An optional name or id column is used to create readable filenames.'},
+{q:'What format are bulk codes exported in?',a:'Each code is generated as an SVG file and packaged into one ZIP archive.'},
+{q:'Are my CSV rows uploaded?',a:'No. CSV parsing and QR generation happen in your browser. The data is not sent to a BrowserQR application server.'},
+{q:'Can I use Excel to prepare the CSV?',a:'Yes. Save or export the sheet as a comma-separated values (CSV) file. Confirm that your chosen text column contains the exact value you want encoded.'},
+{q:'What happens if a CSV row is empty?',a:'Empty payload rows are skipped. Rows that cannot be encoded are skipped by the bulk process; the success message reports how many SVGs were created.'},
+];
+---
+<BaseLayout title="Bulk QR Code Generator – CSV to ZIP, Free & Private" description="Generate up to 2,000 static QR codes from a CSV file and download SVG files in one ZIP. Browser-only, no account or backend upload." canonical="https://browserqr.online/bulk-qr-code-generator"><Breadcrumbs items={[{name:'Home',href:'/'},{name:'Bulk QR generator',href:'/bulk-qr-code-generator'}]}/><section class="container" style="padding:54px 0 18px;text-align:center;max-width:850px"><p class="eyebrow">Bulk QR code generator</p><h1 style="font-size:clamp(34px,5vw,52px);letter-spacing:-.055em;line-height:1.08;margin:12px 0">Thousands of codes, one download</h1><p class="muted" style="font-size:16px;line-height:1.7">Turn a CSV into a ZIP of uniquely named SVG QR codes. All rows are processed locally in your browser.</p></section><Studio client:load/><section class="container" style="padding-top:58px"><h2 style="font-size:26px;letter-spacing:-.04em;margin-bottom:18px">Bulk QR generator FAQ</h2><FAQ items={faqs}/></section></BaseLayout>

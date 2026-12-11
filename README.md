@@ -1,80 +1,71 @@
 # BrowserQR.online
 
-A privacy-first, browser-based QR code and barcode studio built with Astro, Preact and Tailwind CSS.
+A static Astro + Preact QR code and barcode studio. QR generation, barcode rendering, CSV processing, scanning and exports happen in the browser. The app does not require a runtime API, account service, or server-side code-generation endpoint.
 
-> **Repository status:** this repository is initialized. The complete source bundle is available as the project ZIP provided in this ChatGPT conversation; the source tree still needs to be uploaded before GitHub Actions or Cloudflare can build it.
+## Requirements
 
-## Planned capabilities
+- Node.js 22 or newer
+- npm 10 or newer
 
-- QR creation for URLs, text, Wi-Fi, vCards, UPI and WhatsApp
-- QR styling, colors, gradients, corners and optional logo
-- SVG and PNG export
-- Barcode generation, including EAN-13 and Code 128
-- Bulk QR creation from CSV with ZIP export
-- QR and barcode scanning using camera or uploaded images
-- A4 PDF poster export and local recent-history storage
-- Static SEO landing pages, sitemap, structured data and crawler guidance files
-
-## Technology
-
-- Astro static site generation
-- Preact UI components
-- Tailwind CSS
-- qr-code-styling, JsBarcode, jsQR and BarcodeDetector
-- jsPDF, JSZip, PapaParse and FileSaver
-- Cloudflare Pages or Cloudflare Workers Static Assets
-
-## Local development
-
-Requirements: Node.js 22+ and npm 10+.
+## Run locally
 
 ```bash
 npm install
-npm run dev
-```
-
-## Validate and build
-
-```bash
-npm run test
 npm run check
 npm run build
 npm run preview
 ```
 
-Astro writes the production site to `dist/`.
+Astro writes the static site to `dist/`. The project pins its direct dependency versions in `package.json`. `npm install` creates `package-lock.json`. Commit the generated lockfile after the first successful install; then CI can use `npm ci` for fully reproducible dependency resolution.
 
-## Deploy to Cloudflare Pages
+## GitHub
 
-1. Open Cloudflare Dashboard → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-2. Select this GitHub repository and use `main` as the production branch.
-3. Build command: `npm run build`.
-4. Build output directory: `dist`.
-5. Set Node.js version to `22` if the project settings expose that option.
-6. Deploy, then add your custom domain in the Pages project.
+Create an empty GitHub repository named `browserqr-online`, then from this directory run:
 
-## Deploy as a Cloudflare Worker with static assets
+```bash
+git init
+git add .
+git commit -m "Build BrowserQR.online static QR and barcode studio"
+git branch -M main
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/browserqr-online.git
+git push -u origin main
+```
 
-The project includes a `wrangler.jsonc` configuration for the generated `dist/` directory.
+## Cloudflare Pages (Git integration)
+
+1. In Cloudflare, open **Workers & Pages** and choose **Create application → Pages → Connect to Git**.
+2. Select the `browserqr-online` repository and production branch `main`.
+3. Set framework preset to **Astro** (or leave it as None if the UI does not list it).
+4. Build command: `npm run build`.
+5. Build output directory: `dist`.
+6. Node version: `22` (set `NODE_VERSION=22` if needed).
+7. Deploy. Add `browserqr.online` and `www` custom domains in the Pages project and configure DNS as Cloudflare instructs.
+
+## Cloudflare Workers Static Assets
+
+`wrangler.jsonc` points the Worker assets binding at `./dist`. Build and deploy with:
 
 ```bash
 npm install
 npm run build
-npx wrangler login
 npx wrangler deploy
 ```
 
-## Important notes
+Authenticate Wrangler using `npx wrangler login` first. This is a static-asset deployment; there is no worker request handler or server-side QR API.
 
-- QR codes are static payloads; this project is not a dynamic redirect or analytics service.
-- Camera scanning requires HTTPS (or localhost) and user permission.
-- Barcode generation does not grant or assign GS1/GTIN identifiers.
-- Test generated codes on multiple devices before printing or distributing them.
-- Performance scores must be measured against the deployed build; no Lighthouse score is guaranteed.
+## Build validation status
 
-## Routes included in the source bundle
+The source JavaScript utility modules have been syntax-checked with Node.js. A full Astro type-check and production build require installing dependencies from npm. If your environment cannot access the npm registry, run these commands once network access is available and commit the generated `package-lock.json`:
 
-- `/` — QR studio
+```bash
+npm install
+npm run check
+npm run build
+```
+
+## Routes
+
+- `/` — all-in-one QR generator
 - `/wifi-qr-code-generator`
 - `/vcard-qr-code-generator`
 - `/upi-qr-code-generator`
@@ -86,6 +77,24 @@ npx wrangler deploy
 - `/qr-code-scanner`
 - `/about`, `/privacy-policy`, `/terms`
 
-## Source and build status
+## Client-side capabilities
 
-The project archive contains the Astro pages, components, utility modules, styles, tests, static SEO assets and deployment configuration. The full dependency install and Astro production build have not yet been verified in this environment; run the validation commands above after uploading the source files.
+- `qr-code-styling`: QR dots, corners, gradients, logo and SVG/PNG output
+- `jsbarcode`: retail and logistics barcode symbologies
+- `papaparse` + `jszip` + `file-saver`: local CSV-to-SVG-ZIP exports (up to 2,000 rows)
+- `jspdf`: A4 poster PDFs
+- `jsqr` and `BarcodeDetector` where supported: image and camera scanning
+- `localStorage`: optional local history, at most 25 recent payloads
+
+## Important implementation notes
+
+- Static QR means the payload is stored in the code. The destination can still become unavailable or change. BrowserQR does not provide a redirect manager or analytics.
+- A logo can reduce scan reliability even with error correction H. Test the final printed code on multiple phones.
+- WCAG contrast ratio is a helpful contrast signal, not a camera-readability guarantee.
+- Camera access needs HTTPS (or localhost) and explicit user permission. `BarcodeDetector` is not available in every browser; jsQR is the fallback.
+- Barcode creation does not assign licensed GTINs. Obtain identifiers from GS1 or the required standards authority.
+- The site does not promise a Lighthouse score. Measure the deployed build on target devices and optimize based on actual lab and field data.
+
+## Font
+
+Inter Variable is bundled from `@fontsource-variable/inter` during the build. It is served from the generated local asset bundle; no Google Fonts CDN request is made.

@@ -1,0 +1,10 @@
+{
+  "name": "BrowserQR.online",
+  "short_name": "BrowserQR",
+  "description": "Free private static QR code and barcode studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#635bff",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
