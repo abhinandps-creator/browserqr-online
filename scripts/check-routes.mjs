@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const root = path.resolve('dist');
 const htmlFiles = [];
+
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -38,10 +39,34 @@ for (const file of htmlFiles) {
     }
   }
 }
+
+// Sitemap is a release requirement: validate both generated XML files and canonical URLs.
+for (const file of ['sitemap-index.xml', 'sitemap-0.xml']) {
+  try {
+    const xml = await readFile(path.join(root, file), 'utf8');
+    if (!xml.includes('<?xml') || !xml.includes('<loc>')) {
+      missing.push({ from: file, target: file, reason: 'missing XML declaration or loc entries' });
+    }
+    if (xml.includes('localhost') || xml.includes('127.0.0.1') || xml.includes('www.browserqr.online')) {
+      missing.push({ from: file, target: file, reason: 'non-canonical host in sitemap' });
+    }
+    if (file === 'sitemap-0.xml' && /\/404(?:\.html)?\/?</i.test(xml)) {
+      missing.push({ from: file, target: '/404', reason: 'not-found page must not be indexed' });
+    }
+  } catch {
+    missing.push({ from: file, target: file, reason: 'generated sitemap file is missing' });
+  }
+}
+
+const robots = await readFile(path.join(root, 'robots.txt'), 'utf8').catch(() => '');
+if (!robots.includes('Sitemap: https://browserqr.online/sitemap-index.xml')) {
+  missing.push({ from: 'robots.txt', target: 'sitemap-index.xml', reason: 'robots.txt sitemap declaration missing or incorrect' });
+}
+
 if (missing.length) {
-  console.error('Internal link audit failed:');
+  console.error('Release audit failed:');
   for (const item of missing) console.error('- ' + item.from + ': ' + item.target + ' (' + item.reason + ')');
   process.exitCode = 1;
 } else {
-  console.log('Internal link audit passed: ' + htmlFiles.length + ' HTML pages checked.');
+  console.log('Release audit passed: ' + htmlFiles.length + ' HTML pages, sitemap index, sitemap URLs and robots.txt checked.');
 }
