@@ -1,5 +1,9 @@
 User-agent: Googlebot
 Allow: /
+User-agent: AdsBot-Google
+Allow: /
+User-agent: Mediapartners-Google
+Allow: /
 User-agent: Bingbot
 Allow: /
 User-agent: OAI-SearchBot
