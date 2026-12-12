@@ -1,0 +1,4 @@
+# BrowserQR.online ads.txt
+# Add the exact seller declaration supplied by your approved Google AdSense account before enabling ads.
+# Required format: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# This file intentionally contains no placeholder publisher ID.
