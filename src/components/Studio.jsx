@@ -218,6 +218,7 @@ export default function Studio({ initialMode = 'url', compact = false }) {
       </aside>
     </div> : <div class="surface" style="padding:18px;margin-bottom:18px">
       <div class="tab-row" role="tablist" aria-label="QR code type">{QR_TYPES.map((item) => <button class="tab" role="tab" aria-selected={mode === item.id} onClick={() => { setMode(item.id); setError(''); }}>{item.icon} {item.label}</button>)}</div>
+      {(mode === "upi" || mode === "sepa" || mode === "crypto") && <aside role="note" aria-live="polite" style="padding:12px 14px;margin:14px 0 4px;border:1px solid #f4d7a1;background:#fffbeb;border-radius:12px;color:#854d0e;font-size:13px;line-height:1.6"><strong>Payment safety check:</strong> BrowserQR only encodes the details you enter. Double-check the recipient name, UPI ID, IBAN or wallet address in your trusted payment app, and test-scan the QR before printing or sharing. Never treat a generated code as proof that a payment was sent or received.</aside>
       <div class="tool-grid" style="margin-top:15px">
         <div style="padding:6px 5px 4px">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
