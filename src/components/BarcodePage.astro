@@ -1,15 +1,69 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'; import Studio from './Studio.jsx'; import HowTo from './HowTo.astro'; import FAQ from './FAQ.astro'; import Breadcrumbs from './Breadcrumbs.astro';
-const { format = 'all', title = 'Free Barcode Generator – Retail & Warehouse Barcodes', description = 'Generate EAN, UPC, Code 128, Code 39, ITF-14 and ISBN barcodes. Customize and export SVG or PNG in your browser.', intro = 'Create retail and warehouse barcodes with real-time validation, adjustable dimensions and crisp exports.' } = Astro.props;
-const initialFaqs=[
-{q:'Which barcode formats are supported?',a:'BrowserQR supports EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF-14 and ISBN-13 through EAN-13 encoding.'},
-{q:'How do barcode check digits work?',a:'Common retail formats use a check digit calculated from the preceding digits. BrowserQR validates supplied check digits and can append the check digit when you enter the data digits only.'},
-{q:'What is the difference between EAN-13 and UPC-A?',a:'EAN-13 encodes 13 digits and is widely used internationally. UPC-A encodes 12 digits and is widely used in North America. Retailer and GS1 requirements determine which identifier should be assigned.'},
-{q:'Can I use a generated barcode on products I sell?',a:'The tool creates the barcode pattern, not a licensed product identifier. For retail distribution, obtain a legitimate GTIN from GS1 or the relevant standards authority and follow your retailer requirements.'},
-{q:'Can I change barcode width and height?',a:'Yes. Adjust bar width, symbol height, margin and human-readable font size. Do not reduce quiet zones or print dimensions below the specification required by your scanner and retailer.'},
-{q:'Which file format should I use for packaging?',a:'SVG is a convenient scalable vector format for artwork workflows. Verify the printer accepts SVG and check the final physical size, contrast and quiet zones after printing.'},
-];
-const steps=[{title:'Choose a symbology',text:'Select the format required by your product, retailer or warehouse system.'},{title:'Enter and validate data',text:'Enter your value and review any digit-length or check-digit guidance.'},{title:'Export and test',text:'Download SVG or PNG and test a physical sample with the scanners used at checkout.'}];
-const items = format === 'all' ? initialFaqs : [{q:`What is ${format}?`,a:`${format} is a barcode format with defined data and symbol rules. Confirm the identifier and data requirements with your standards body or retailer.`}, ...initialFaqs.slice(1)];
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Studio from './Studio.jsx';
+import FAQ from './FAQ.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+const { format = 'all', title = 'Free Barcode Generator – Retail & Warehouse Barcodes', description = 'Generate retail and warehouse barcode formats in your browser. Customize and export SVG or PNG.', intro = 'Create and validate barcode artwork locally before testing a production print.' } = Astro.props;
+const guides = {
+  'EAN-13': {
+    heading: 'EAN-13 structure, digits and check digit',
+    body: 'EAN-13 is a 13-digit retail symbology built from a numeric GTIN-13 identifier. The leading digits form part of the GS1 allocation structure, the following digits identify the trade item, and the final digit is a modulo-10 check digit. The visual symbol uses left and right digit patterns plus guard bars; it is not simply a set of arbitrary vertical lines. BrowserQR can calculate a check digit for a 12-digit input or validate a supplied 13-digit value, but it does not assign or license a GTIN. Obtain identifiers through GS1 or the organization responsible for your product category.',
+    usage: 'Confirm the exact GTIN-13 supplied for the trade item, including leading zeroes. Enter either the first 12 digits for check-digit calculation or all 13 digits for validation. Compare the displayed value with your product master data before exporting. Do not invent a prefix or reuse a code assigned to a different product or package configuration.',
+    print: 'Retail scanners expect symbol dimensions, bar height, quiet zones and print quality within the applicable GS1 specification. Keep the quiet zones clear on both sides, avoid stretching the SVG non-proportionally, use dark bars on a light substrate and verify magnification and placement with your printer or retailer. Test a production-equivalent sample with the scanners used at checkout.',
+    faqs: [
+      ['Can BrowserQR assign a GTIN?', 'No. The tool renders a barcode pattern and calculates or validates a check digit. Product identifiers must come from GS1 or the appropriate issuing authority.'],
+      ['Can I enter 12 digits?', 'Yes. The generator can calculate the final EAN-13 check digit from a 12-digit base. Verify the resulting full identifier against your records.'],
+      ['Why does a check digit matter?', 'It helps scanners detect common transcription and reading errors. It does not prove that a GTIN is validly licensed or assigned to your business.'],
+      ['Can I resize the printed symbol?', 'Only within the size and magnification ranges accepted by the relevant specification and retailer. Test a physical sample after final artwork scaling.']
+    ]
+  },
+  'Code 128': {
+    heading: 'Code 128 character sets and start/stop symbols',
+    body: 'Code 128 is a high-density linear symbology used for logistics, inventory, shipping and internal identifiers. It supports three character subsets: Code Set A for control and upper ASCII characters, Set B for printable ASCII, and Set C for pairs of digits. Encoders can switch subsets to make a payload more compact. The symbol contains start, data, checksum and stop patterns, so a Code 128 barcode is not equivalent to printing the underlying text in a barcode-like font. BrowserQR delegates symbol construction to the barcode encoder and renders the result as SVG.',
+    usage: 'Choose Code 128 when the receiving system expects that symbology and the identifier is not a GS1-128 application identifier string. Enter the exact case-sensitive value, including punctuation, and compare the decoded result with the source record. For GS1 logistics labels, follow the required GS1-128 conventions and application identifiers; plain Code 128 output is not automatically GS1 compliant.',
+    print: 'Use adequate bar height for the scanning environment and maintain clear blank margins at both ends of the bars. Avoid horizontal compression, low-resolution screenshots and glossy surfaces that reflect light into the scanner. Validate the printed result with the actual handheld or fixed scanner and confirm both symbol readability and downstream data interpretation.',
+    faqs: [
+      ['What data can Code 128 encode?', 'It supports a broad ASCII character range. The encoder may select or switch character subsets for efficiency, including digit-pair encoding in Set C.'],
+      ['Is Code 128 the same as GS1-128?', 'No. GS1-128 is based on Code 128 but adds GS1 application-identifier and data formatting rules. Selecting Code 128 alone does not ensure a GS1 logistics label is compliant.'],
+      ['Does Code 128 have a check digit?', 'The symbology includes an internal checksum character used by scanners. That is different from a business identifier or externally assigned product check digit.'],
+      ['How should I test a label?', 'Print at the intended physical size, preserve clear margins, then scan with the devices used in your warehouse or shipping workflow. Check the decoded characters exactly.']
+    ]
+  },
+  'all': {
+    heading: 'Choose the correct barcode symbology',
+    body: 'EAN and UPC formats are numeric retail symbologies with defined lengths and check digits. Code 128 and Code 39 can encode a broader range of characters for internal labels, while ITF-14 is used for some outer-case and trade-item packaging. ISBN-13 uses the EAN-13 symbol structure with an ISBN identifier. A visually valid symbol does not grant the right to use a product identifier: check GS1, ISBN and retailer rules before applying a code to goods for sale.',
+    usage: 'Start with the format requested by the retailer, warehouse system or inventory software. Enter the identifier exactly as assigned, preserve leading zeroes, review the validation result and compare the human-readable digits with the source record. Avoid substituting one symbology for another merely because both appear as vertical bars.',
+    print: 'Retain quiet zones, use high contrast and avoid warping the symbol when scaling artwork. Bar height and width affect scanner performance. SVG is useful for vector print workflows; PNG can be convenient for digital previews. Test a physical sample with the intended scanner at the required distance before printing a full batch.',
+    faqs: [
+      ['Which formats are supported?', 'BrowserQR supports EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF-14 and ISBN-13 via EAN-13 encoding.'],
+      ['Can the tool issue a product number?', 'No. It creates the visual symbol and provides validation assistance. Obtain licensed identifiers from the relevant standards organization.'],
+      ['Why is the quiet zone important?', 'The blank area around the barcode helps scanners distinguish the symbol from nearby graphics and text. Do not crop it away.'],
+      ['Should I use SVG or PNG?', 'SVG scales cleanly in vector-aware print workflows. PNG can be useful for digital use, but export at sufficient resolution and test the final physical size.']
+    ]
+  }
+};
+const guide = guides[format] || guides.all;
+const faqs = guide.faqs;
 ---
-<BaseLayout title={title} description={description} canonical={`https://browserqr.online${Astro.url.pathname}`}><Breadcrumbs items={[{name:'Home',href:'/'},{name:'Barcode generator',href:'/barcode-generator'}]}/><section class="container" style="padding:54px 0 18px;text-align:center;max-width:850px"><p class="eyebrow">Retail & warehouse barcode studio</p><h1 style="font-size:clamp(34px,5vw,52px);letter-spacing:-.055em;line-height:1.08;margin:12px 0">{title.split('–')[0]}</h1><p class="muted" style="font-size:16px;line-height:1.7">{intro}</p></section><Studio client:load/><section class="container" style="padding-top:64px"><h2 style="font-size:26px;letter-spacing:-.04em">How to generate a barcode</h2><HowTo steps={steps}/></section><section class="container" style="padding-top:58px"><h2 style="font-size:26px;letter-spacing:-.04em;margin-bottom:18px">Barcode generator FAQ</h2><FAQ items={items}/></section></BaseLayout>
+<BaseLayout title={title} description={description} canonical={`https://browserqr.online${Astro.url.pathname}`}>
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Barcode generator',href:'/barcode-generator'},{name:format,href:Astro.url.pathname}]}/>
+  <section class="container" style="padding:54px 0 18px;text-align:center;max-width:850px">
+    <p class="eyebrow">Retail & warehouse barcode studio</p>
+    <h1 style="font-size:clamp(34px,5vw,52px);letter-spacing:-.055em;line-height:1.08;margin:12px 0">{title.split('–')[0]}</h1>
+    <p class="muted" style="font-size:16px;line-height:1.7">{intro}</p>
+  </section>
+  <Studio client:load />
+  <section class="container" style="padding-top:54px;max-width:900px">
+    <article class="surface" style="padding:clamp(22px,4vw,42px);line-height:1.8">
+      <p class="eyebrow">BrowserQR barcode guide</p>
+      <h2>{guide.heading}</h2>
+      <p>{guide.body}</p>
+      <h3>Step-by-step usage and best practices</h3>
+      <p>{guide.usage}</p>
+      <p>{guide.print}</p>
+      <h3>Frequently asked questions</h3>
+      <FAQ items={faqs}/>
+    </article>
+    <div class="ad-reserve" aria-label="Reserved advertisement space" style="min-height:280px;margin:28px auto;max-width:970px;display:flex;align-items:center;justify-content:center"><span class="muted" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase">Advertisement</span></div>
+  </section>
+</BaseLayout>
