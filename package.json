@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "node --test src/lib/*.test.js",
     "check:unit": "node --test src/lib/*.test.js",
-    "check:routes": "node scripts/check-routes.mjs"
+    "check:routes": "node scripts/check-routes.mjs",
+    "check:clean": "node scripts/check-clean.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "4.1.3",
