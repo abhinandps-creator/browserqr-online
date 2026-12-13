@@ -12,7 +12,7 @@ export default defineConfig({
     preact(),
     tailwind(),
     sitemap({
-      filter: (page) => !page.endsWith('/404.html'),
+      filter: (page) => !page.endsWith('/404.html') && !page.endsWith('/privacy'),
     }),
   ],
   build: { inlineStylesheets: 'always' },
