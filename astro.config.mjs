@@ -8,7 +8,7 @@ const site = 'https://browserqr.online';
 export default defineConfig({
   site,
   output: 'static',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   integrations: [
     preact(),
     tailwind(),
