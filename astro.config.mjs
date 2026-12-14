@@ -8,11 +8,12 @@ const site = 'https://browserqr.online';
 export default defineConfig({
   site,
   output: 'static',
+  trailingSlash: 'never',
   integrations: [
     preact(),
     tailwind(),
     sitemap({
-      filter: (page) => !page.endsWith('/404.html') && !page.endsWith('/privacy'),
+      filter: (page) => !page.endsWith('/404.html') && !page.endsWith('/privacy') && !page.endsWith('/privacy/'),
     }),
   ],
   build: { inlineStylesheets: 'always' },
