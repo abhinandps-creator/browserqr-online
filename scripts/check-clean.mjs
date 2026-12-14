@@ -8,10 +8,8 @@ const blocked = [
   'ufpcdn.com',
   'googletagmanager.com',
   'google-analytics.com',
-  'googlesyndication.com',
   'doubleclick.net',
   'adservice.google.com',
-  'adsbygoogle.js',
   'adsterra.com',
   'propellerads.com',
   'monetag.com',
@@ -21,6 +19,9 @@ const blocked = [
   'taboola.com',
   'outbrain.com'
 ];
+// The existing, publisher-owned AdSense loader is allowed for site verification.
+// All other ad networks and analytics/tag-manager scripts remain blocked.
+const approvedAdSenseLoader = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344';
 const extensions = new Set(['.html', '.js', '.mjs', '.css', '.json', '.txt']);
 const files = [];
 
@@ -36,6 +37,10 @@ await walk(root);
 const findings = [];
 for (const file of files) {
   const content = await readFile(file, 'utf8');
+  const withoutApprovedLoader = content.replaceAll(approvedAdSenseLoader, '');
+  if (withoutApprovedLoader.toLowerCase().includes('googlesyndication.com') || withoutApprovedLoader.toLowerCase().includes('adsbygoogle.js')) {
+    findings.push(`${file}: unapproved AdSense script reference`);
+  }
   for (const host of blocked) {
     if (content.toLowerCase().includes(host)) findings.push(`${file}: ${host}`);
   }
