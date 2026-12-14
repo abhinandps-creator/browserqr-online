@@ -1,9 +1,11 @@
 User-agent: Googlebot
 Allow: /
+Allow: /ads.txt
 User-agent: AdsBot-Google
 Allow: /
 User-agent: Mediapartners-Google
 Allow: /
+Allow: /ads.txt
 User-agent: Bingbot
 Allow: /
 User-agent: OAI-SearchBot
@@ -18,5 +20,6 @@ User-agent: Google-Extended
 Allow: /
 User-agent: *
 Allow: /
+Allow: /ads.txt
 Disallow: /404
 Sitemap: https://browserqr.online/sitemap-index.xml
