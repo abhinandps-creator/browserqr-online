@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="QR Code Guides: Printing, Accessibility and Security" description="Practical QR code guides covering print sizing and DPI, contrast and accessibility, static versus dynamic security, and UPI and Wi-Fi payload formats." canonical="https://browserqr.online/guides/">
+<section class="container" style="max-width:960px;padding:64px 0">
+<p class="eyebrow">BrowserQR learning centre</p>
+<h1 style="font-size:clamp(38px,5vw,56px);letter-spacing:-.055em;line-height:1.08">Practical guides for better QR codes</h1>
+<p class="muted" style="font-size:17px;line-height:1.8;max-width:720px">Go beyond generating a pattern. Learn how to prepare a print proof, choose accessible colors, assess QR privacy and format payment or network payloads correctly. Each guide includes practical checks and links to the relevant BrowserQR tools.</p>
+<div class="surface" style="padding:24px;margin:28px 0"><h2>Start with the essentials</h2><p class="muted">Choose a guide based on the problem you are solving. For production use, read the complete article and test the exact code you plan to publish.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+<article class="surface" style="padding:22px"><p class="eyebrow">Print production</p><h2><a href="/guides/qr-print-size-dpi">QR Code Print Size and DPI: A Practical Sizing Guide</a></h2><p class="muted">Choose physical dimensions, calculate effective resolution, preserve quiet zones and test printed proofs.</p><a href="/guides/qr-print-size-dpi">Read the print sizing guide →</a></article>
+<article class="surface" style="padding:22px"><p class="eyebrow">Accessibility</p><h2><a href="/guides/qr-contrast-wcag">QR Code Contrast and WCAG: Designing for Scannability</a></h2><p class="muted">Understand luminance contrast, WCAG's scope, color pitfalls, labels and alternative access methods.</p><a href="/guides/qr-contrast-wcag">Read the contrast guide →</a></article>
+<article class="surface" style="padding:22px"><p class="eyebrow">Privacy and control</p><h2><a href="/guides/static-vs-dynamic-qr-security">Static vs Dynamic QR Codes: Privacy, Security and Control</a></h2><p class="muted">Compare redirects, editability, analytics, provider dependencies and exposed payload data.</p><a href="/guides/static-vs-dynamic-qr-security">Read the security guide →</a></article>
+<article class="surface" style="padding:22px"><p class="eyebrow">Structured payloads</p><h2><a href="/guides/upi-wifi-qr-formatting">UPI and Wi-Fi QR Codes: Payload Formatting and Safe Sharing</a></h2><p class="muted">Review UPI URI fields, Wi-Fi syntax, escaping, credential exposure and validation steps.</p><a href="/guides/upi-wifi-qr-formatting">Read the formatting guide →</a></article>
+</div>
+<section style="margin-top:42px"><h2>Try the tools alongside the guides</h2><ul><li><a href="/">QR code generator</a> — create static codes and export SVG or PNG.</li><li><a href="/upi-qr-code-generator">UPI QR generator</a> — encode a payment intent for payer-side verification.</li><li><a href="/wifi-qr-code-generator">Wi-Fi QR generator</a> — share a guest network with a scannable payload.</li><li><a href="/qr-code-scanner">QR scanner</a> — decode a code and inspect its contents.</li></ul></section>
+</section>
+</BaseLayout>
