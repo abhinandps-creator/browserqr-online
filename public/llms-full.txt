@@ -1,36 +1,12 @@
-# BrowserQR.online — complete product guide
+# BrowserQR.online — product reference
 
-BrowserQR.online is a free browser-based static QR code and retail barcode studio. The site is built with Astro and Preact for static hosting. Core code generation, scanning and file processing are designed to run locally in the visitor's browser. There is no dynamic QR redirect service or user account system.
+BrowserQR.online is a browser-based static QR code and barcode studio. The public site is statically rendered with Astro. Interactive controls run in the browser. QR payloads and barcode graphics are created locally; there is no QR redirect or generation API required for the core flow.
 
-## QR code formats
-The generator supports website URLs, Wi-Fi network credentials, vCard contact cards, UPI payment URIs, WhatsApp click-to-chat URLs, SMS, email, iCalendar events, GPS geo URIs, EPC/SEPA payment payloads, Bitcoin/Ethereum addresses and plain text. Static means the payload does not change after export. To update it, create and distribute a new QR code.
+## Privacy
+Selected payload processing is designed to happen in browser memory. Optional recent history can be stored in local storage on the device. Hosting providers may process technical connection and security logs. Third-party advertising vendors may process cookies when enabled; consult the site's privacy policy. Do not put secrets in public QR codes.
 
-## Barcode symbologies
-EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF-14 and ISBN/EAN-13 encoding are provided through JsBarcode. Check-digit and length validation is included for common fixed-length retail formats. Barcode rendering does not provide a licensed GTIN or product identifier; obtain identifiers from GS1 or the relevant standards authority.
+## Technical and standards limitations
+A static QR code stores its payload and has no BrowserQR-managed expiry timer. The destination may still stop working. EAN/UPC check digits do not establish GTIN assignment or ownership. Payment payloads are not payment processing or recipient verification. Browser memory, CPU and supported formats constrain large workloads. Users should test output on actual devices and physical prints.
 
-## Customization and exports
-QR styling includes dot shapes, corner styles, colors, gradients and an optional center image. PNG and SVG exports are supported. A camera/image scanner and a local decode check help verify codes; device support and camera permissions vary by browser. A4 PDF print sheets and a CSV-to-ZIP workflow are provided in the client application, with bulk processing capped at 2,000 rows.
-
-## Privacy and safety
-Payloads and selected files are processed in browser memory. The optional recent-code vault stores data in local browser storage. Hosting providers may process technical connection and security logs. If third-party advertising is enabled, advertising providers may use cookies or similar technologies as described in the privacy policy. A static QR can be read by anyone with a scanner; do not encode passwords or confidential information in a public QR image.
-
-## Canonical pages
-https://browserqr.online/
-https://browserqr.online/wifi-qr-code-generator
-https://browserqr.online/vcard-qr-code-generator
-https://browserqr.online/upi-qr-code-generator
-https://browserqr.online/whatsapp-qr-code-generator
-https://browserqr.online/barcode-generator
-https://browserqr.online/ean-13-barcode-generator
-https://browserqr.online/code-128-barcode-generator
-https://browserqr.online/bulk-qr-code-generator
-https://browserqr.online/qr-code-scanner
-https://browserqr.online/about
-https://browserqr.online/contact
-https://browserqr.online/privacy-policy
-https://browserqr.online/terms
-
-## Project and support
-Project creator: Abhinand PS, AI Expert & Software Developer.
-Support email: helloabhinandpsblog@gmail.com
-Creator profile: https://www.quickresumemaker.online/about/
+## Output
+QR: SVG and PNG. Barcodes: SVG and PNG. Bulk CSV: ZIP. Print sheets: PDF.

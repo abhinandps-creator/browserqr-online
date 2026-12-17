@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Disclaimer – BrowserQR.online" description="Important limitations for QR codes, barcode identifiers, payment payloads and browser processing." canonical="https://browserqr.online/disclaimer/">
+<Breadcrumbs items={[{name:'Home',href:'/'},{name:'Disclaimer',href:'/disclaimer/'}]}/>
+<article class="container" style="max-width:820px;padding:60px 0;line-height:1.8"><p class="eyebrow">Important information</p><h1>Disclaimer</h1><p class="muted">Last reviewed: December 17, 2026</p>
+<h2>General-purpose utility</h2><p>BrowserQR is a software utility, not legal, financial, tax, payment, identity, cybersecurity or compliance advice. Review generated output before use.</p>
+<h2>QR codes and destinations</h2><p>Static codes do not have a BrowserQR-managed subscription expiry, but destinations may change or become unavailable. Anyone can copy and scan a static code. Do not embed credentials, confidential details or information that should remain private.</p>
+<h2>Payments</h2><p>UPI, Bitcoin and other payment payload tools only encode values supplied by the user. BrowserQR cannot verify a payee, wallet, amount or transaction and does not process payments. Confirm details independently in your trusted payment application before authorizing a transfer.</p>
+<h2>Retail barcodes</h2><p>Barcode generation does not provide a valid or licensed GTIN. Obtain identifiers from GS1 or the applicable issuing authority and verify retailer requirements. Do not use invented product codes on commercial goods.</p>
+<h2>Browser and privacy limitations</h2><p>File size, speed and availability depend on device memory, browser features, software and format constraints. Core processing is designed to happen locally; hosting and optional advertising may still involve technical data processing described in the privacy policy. No website can promise absolute security.</p>
+<h2>Testing</h2><p>Test generated codes with representative scanners and final printed material before publication or commercial use. Universal scanner compatibility is not guaranteed.</p></article></BaseLayout>

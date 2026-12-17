@@ -1,29 +1,25 @@
 # BrowserQR.online
 
-> BrowserQR.online is a free, browser-based QR code and retail barcode studio. Code generation and scanning are designed to run locally in the user's browser; no account or server-side generation API is required.
+> Free browser-based static QR and barcode tools. Payload construction, rendering and file processing run on the visitor's device. Core generation does not require an account.
 
-## Main tools
-- [QR code generator](https://browserqr.online/): create static QR codes for URLs, Wi-Fi, contact cards, UPI, WhatsApp, SMS, email, calendar events, GPS locations, SEPA transfers, crypto wallets and plain text.
-- [Wi-Fi QR generator](https://browserqr.online/wifi-qr-code-generator): encode a Wi-Fi network name, password and security type.
-- [vCard QR generator](https://browserqr.online/vcard-qr-code-generator): create a QR containing a vCard contact.
-- [UPI QR generator](https://browserqr.online/upi-qr-code-generator): create a UPI payment URI.
-- [WhatsApp QR generator](https://browserqr.online/whatsapp-qr-code-generator): create a click-to-chat QR code.
-- [Barcode generator](https://browserqr.online/barcode-generator): render common retail and logistics symbologies.
-- [EAN-13 barcode generator](https://browserqr.online/ean-13-barcode-generator): validate and render EAN-13.
-- [Code 128 barcode generator](https://browserqr.online/code-128-barcode-generator): render Code 128.
-- [Bulk QR generator](https://browserqr.online/bulk-qr-code-generator): make a ZIP of code files from a local CSV.
-- [QR code scanner](https://browserqr.online/qr-code-scanner): decode images or use a supported camera.
+## Tools
+- [QR Studio](https://browserqr.online/): URL, Wi-Fi, vCard, UPI, WhatsApp, SMS, email, event, location, payment and plain-text QR codes.
+- [Wi-Fi QR](https://browserqr.online/wifi-qr-code-generator/): encode SSID, password and network security mode.
+- [UPI QR](https://browserqr.online/upi-payment-qr-code-generator/): encode a user-supplied UPI payment URI.
+- [vCard QR](https://browserqr.online/vcard-digital-business-card-qr/): embed contact information.
+- [WhatsApp QR](https://browserqr.online/whatsapp-link-qr-generator/): make a click-to-chat QR.
+- [SVG for print](https://browserqr.online/svg-vector-qr-code-for-print/): export scalable QR artwork.
+- [Bulk CSV QR](https://browserqr.online/bulk-qr-code-generator-csv/): batch-create codes in browser memory (2,000-row UI limit).
+- [Code 128](https://browserqr.online/code-128-barcode-generator/): render Code 128 symbols.
+- [EAN-13](https://browserqr.online/ean-13-retail-barcode-maker/): render/check EAN-13 input.
+- [Restaurant menu PDF QR](https://browserqr.online/restaurant-menu-pdf-qr-static/): link to a PDF URL hosted by the restaurant.
 
-## Privacy and safety
-Payload generation and selected-file processing are performed in-browser. Optional recent history is stored in browser local storage. Hosting providers may process technical connection and security logs. If third-party advertising is enabled, advertising providers may use cookies or similar technologies as described in the privacy policy. Do not encode secrets in a QR code: anyone who scans a static code can read its payload.
+## Important limitations
+Static QR codes have no BrowserQR-managed expiry, but linked destinations can become unavailable. Anyone scanning a public code can read its payload. Barcode generation does not issue a licensed GTIN. Payment QR codes do not verify payees or process payments. Device memory and browser capabilities constrain batch size and processing speed.
 
-## Output formats
-QR codes: SVG and PNG. Barcodes: SVG and PNG. Print documents: PDF. Bulk exports: ZIP.
-
-## About and support
-- [About BrowserQR](https://browserqr.online/about)
-- [Contact and support](https://browserqr.online/contact)
-- [Privacy policy](https://browserqr.online/privacy-policy)
-- [Terms](https://browserqr.online/terms)
-- Support email: helloabhinandpsblog@gmail.com
-- Built by Abhinand PS, AI Expert & Software Developer.
+## Policies
+- [About](https://browserqr.online/about/)
+- [Privacy](https://browserqr.online/privacy-policy/)
+- [Terms of Service](https://browserqr.online/terms-of-service/)
+- [Disclaimer](https://browserqr.online/disclaimer/)
+- [Contact](https://browserqr.online/contact/)

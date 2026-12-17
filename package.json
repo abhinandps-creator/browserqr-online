@@ -1,9 +1,9 @@
 {
   "name": "browserqr-online",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Private, client-side QR and retail barcode studio built with Astro.",
+  "description": "Free browser-based QR and barcode studio with static SEO routes.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -13,7 +13,9 @@
     "test": "node --test src/lib/*.test.js",
     "check:unit": "node --test src/lib/*.test.js",
     "check:routes": "node scripts/check-routes.mjs",
-    "check:clean": "node scripts/check-clean.mjs"
+    "check:clean": "node scripts/check-clean.mjs",
+    "check:seo-routes": "node scripts/check-seo-routes.mjs",
+    "indexnow": "node scripts/ping-indexnow.js"
   },
   "dependencies": {
     "@astrojs/preact": "4.1.3",
