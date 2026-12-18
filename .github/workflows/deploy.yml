@@ -1,5 +1,9 @@
 name: Build and deploy BrowserQR
 
+concurrency:
+  group: browserqr-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
