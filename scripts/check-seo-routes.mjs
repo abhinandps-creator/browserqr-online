@@ -7,7 +7,7 @@ const routes = [
 'restaurant-menu-pdf-qr-static','sms-qr-code-generator','email-qr-code-generator',
 'event-ticket-qr-code-generator','location-gps-qr-code-generator','plain-text-qr-code-generator',
 'bitcoin-payment-qr-code-generator','phone-call-qr-code-generator','calendar-event-qr-code-generator',
-'gs1-retail-barcode-guide','terms-of-service','disclaimer'
+'gs1-retail-barcode-guide','disclaimer'
 ];
 for (const slug of routes) {
   const path = resolve('dist', slug, 'index.html');
