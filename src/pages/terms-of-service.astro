@@ -1,15 +1,3 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+return Astro.redirect('/terms/', 301);
 ---
-<BaseLayout title="Terms of Service – BrowserQR.online" description="Read the terms for using BrowserQR's browser-based QR code and barcode tools, including user responsibilities, payment limitations and identifier licensing." canonical="https://browserqr.online/terms-of-service/">
-<Breadcrumbs items={[{name:'Home',href:'/'},{name:'Terms of Service',href:'/terms-of-service/'}]}/>
-<article class="container" style="max-width:820px;padding:60px 0;line-height:1.8"><p class="eyebrow">Legal</p><h1>Terms of Service</h1><p class="muted">Last reviewed: December 17, 2026</p>
-<h2>1. The service</h2><p>BrowserQR provides browser-based QR code and barcode utilities. Core generation is offered without a usage fee. Features may change and uninterrupted availability is not guaranteed.</p>
-<h2>2. Your content</h2><p>You are responsible for the data you encode, your right to use it and compliance with applicable law. Anyone who scans a public static QR code may read its payload. Do not encode secrets or confidential data in public codes.</p>
-<h2>3. Static codes</h2><p>A static QR stores its payload directly and does not rely on a BrowserQR redirect service. BrowserQR cannot guarantee that a linked website, account, payment address, phone number or external service will remain available or unchanged.</p>
-<h2>4. Barcode identifiers</h2><p>Rendering a barcode does not issue or license a product identifier. Obtain GTINs and other identifiers from the appropriate authority and follow retailer and standards requirements. A valid check digit does not establish identifier ownership.</p>
-<h2>5. Payment features</h2><p>Payment features only encode information supplied by the user. BrowserQR is not a bank, wallet, payment processor, money transmitter or financial intermediary. It does not receive, route, settle, reverse or confirm payments. Independently verify recipients and amounts in a trusted app before authorizing a transfer.</p>
-<h2>6. Scanning and printing</h2><p>We do not guarantee that every scanner, camera, printer, substrate, lighting condition or application will read an output. Test final artwork in its intended environment.</p>
-<h2>7. Disclaimer</h2><p>Tools are provided “as is” and “as available” to the extent permitted by law. They are not legal, financial, tax, security or compliance advice. Nothing here excludes rights that cannot legally be excluded.</p>
-<h2>8. Contact</h2><p>Contact <a href="mailto:helloabhinandpsblog@gmail.com">helloabhinandpsblog@gmail.com</a> with questions.</p></article></BaseLayout>
