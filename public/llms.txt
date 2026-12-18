@@ -20,6 +20,6 @@ Static QR codes have no BrowserQR-managed expiry, but linked destinations can be
 ## Policies
 - [About](https://browserqr.online/about/)
 - [Privacy](https://browserqr.online/privacy-policy/)
-- [Terms of Service](https://browserqr.online/terms-of-service/)
+- [Terms of Service](https://browserqr.online/terms/)
 - [Disclaimer](https://browserqr.online/disclaimer/)
 - [Contact](https://browserqr.online/contact/)
