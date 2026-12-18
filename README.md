@@ -63,7 +63,7 @@ Authenticate Wrangler using `npx wrangler login` first. The GitHub Actions deplo
 - Sitemap generation is provided by `@astrojs/sitemap`; `robots.txt` points crawlers to the sitemap index.
 - `llms.txt` and `llms-full.txt` describe the actual product and canonical routes; these files do not guarantee AI search visibility.
 - HTML responses are configured to revalidate while versioned static assets use long-lived immutable caching.
-- The privacy policy explains browser-local processing, hosting logs and possible third-party advertising technologies if advertising is enabled.
+- The privacy policy explains browser-local processing, hosting logs and the site-wide AdSense loader. The current source does not include an on-page consent-management interface; configure and verify an appropriate consent solution and AdSense privacy settings before serving personalized ads where consent is required.
 - No AdSense publisher ID or approval is assumed. Add Google-provided code and an accurate `ads.txt` entry only after receiving publisher account details and following the current publisher setup instructions.
 - Search ranking, indexing, traffic and AdSense approval are controlled by external providers and cannot be guaranteed.
 
