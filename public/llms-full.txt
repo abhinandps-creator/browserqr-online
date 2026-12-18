@@ -8,5 +8,13 @@ Selected payload processing is designed to happen in browser memory. Optional re
 ## Technical and standards limitations
 A static QR code stores its payload and has no BrowserQR-managed expiry timer. The destination may still stop working. EAN/UPC check digits do not establish GTIN assignment or ownership. Payment payloads are not payment processing or recipient verification. Browser memory, CPU and supported formats constrain large workloads. Users should test output on actual devices and physical prints.
 
+## Policies
+
+- About: https://browserqr.online/about/
+- Privacy policy: https://browserqr.online/privacy-policy/
+- Terms of use: https://browserqr.online/terms/
+- Disclaimer: https://browserqr.online/disclaimer/
+- Contact: https://browserqr.online/contact/
+
 ## Output
 QR: SVG and PNG. Barcodes: SVG and PNG. Bulk CSV: ZIP. Print sheets: PDF.
