@@ -190,7 +190,7 @@ export default function Studio({ initialMode = 'url', compact = false }) {
   }
 
   const fields = FIELD_DEFS[mode] || [];
-  return <section id="studio" class="container" style="padding:26px 0 0">
+  return <section id="studio" class="container studio-shell" style="padding:26px 0 0">
     <div class="surface" style="padding:18px;margin-bottom:18px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
         <div><p class="eyebrow" style="margin:0 0 5px">Browser studio</p><h2 style="font-size:20px;letter-spacing:-.03em;margin:0">Create your code</h2></div>
