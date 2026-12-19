@@ -42,22 +42,22 @@ const schema = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header style="background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border-bottom:1px solid #eaecf0;position:sticky;top:0;z-index:30">
-      <div class="container" style="height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px">
-        <a href="/" aria-label="BrowserQR home" style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.04em"><span style="display:grid;place-items:center;width:34px;height:34px;background:#635bff;color:#fff;border-radius:10px;font-size:17px">▦</span>BrowserQR<span style="color:#635bff">.</span></a>
-        <nav aria-label="Main navigation" style="display:flex;align-items:center;gap:22px">
-          <a class="nav-link hide-mobile" href="/">QR generator</a>
-          <a class="nav-link hide-mobile" href="/barcode-generator">Barcodes</a>
-          <a class="nav-link hide-mobile" href="/bulk-qr-code-generator">Bulk tools</a>
-          <a class="nav-link hide-mobile" href="/qr-code-scanner">Scanner</a>
-          <a class="nav-link hide-mobile" href="/guides/">Guides</a>
-          <a class="btn btn-primary" href="/#studio" style="padding:8px 12px">Open studio <span aria-hidden="true">↗</span></a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="/" class="site-brand" aria-label="BrowserQR home"><span class="site-brand__mark" aria-hidden="true">▦</span><span>BrowserQR<span class="site-brand__dot">.</span></span></a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="primaryNavigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+        <nav id="primaryNavigation" class="primary-navigation" aria-label="Main navigation">
+          <a class="nav-link" href="/">QR generator</a>
+          <a class="nav-link" href="/barcode-generator">Barcodes</a>
+          <a class="nav-link" href="/bulk-qr-code-generator">Bulk tools</a>
+          <a class="nav-link" href="/qr-code-scanner">Scanner</a>
         </nav>
+        <a class="btn btn-primary nav-cta" href="/#studio">Open studio <span aria-hidden="true">↗</span></a>
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer style="border-top:1px solid #eaecf0;background:#fff;margin-top:80px">
-      <div class="container" style="padding:34px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px;align-items:start">
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
         <div>
           <a href="/" style="font-weight:800;letter-spacing:-.03em">BrowserQR<span style="color:#635bff">.</span></a>
           <p class="muted" style="font-size:12px;margin:7px 0 0">Free static codes. Private by design.</p>
@@ -77,7 +77,25 @@ const schema = {
           <p style="font-size:12px;margin:14px 0 0">Support: <a href="mailto:helloabhinandpsblog@gmail.com">helloabhinandpsblog@gmail.com</a></p>
         </div>
       </div>
-      <div class="container" style="padding:14px 0;border-top:1px solid #f0f1f3"><p class="muted" style="font-size:12px;margin:0">© {new Date().getFullYear()} BrowserQR.online. All rights reserved.</p></div>
+      <div class="container site-footer__bottom"><p class="muted" style="font-size:12px;margin:0">© {new Date().getFullYear()} BrowserQR.online. All rights reserved.</p></div>
     </footer>
+    <script>
+      const navToggle = document.getElementById('mobileNavToggle');
+      const primaryNavigation = document.getElementById('primaryNavigation');
+      if (navToggle && primaryNavigation) {
+        const closeNavigation = () => {
+          navToggle.setAttribute('aria-expanded', 'false');
+          primaryNavigation.classList.remove('is-open');
+        };
+        navToggle.addEventListener('click', () => {
+          const open = navToggle.getAttribute('aria-expanded') !== 'true';
+          navToggle.setAttribute('aria-expanded', String(open));
+          primaryNavigation.classList.toggle('is-open', open);
+        });
+        primaryNavigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNavigation));
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeNavigation(); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 760) closeNavigation(); });
+      }
+    </script>
   </body>
 </html>
