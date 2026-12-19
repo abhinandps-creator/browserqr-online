@@ -20,26 +20,37 @@ const steps = [
 ];
 ---
 <BaseLayout title="Free QR Code Generator – Create Static QR Codes Online" description="Create free static QR codes for websites, Wi-Fi, vCards, UPI, WhatsApp and more. Customize, scan-test and download SVG or PNG. No account or expiry." canonical="https://browserqr.online/">
-  <section style="background:radial-gradient(ellipse at 70% 10%,#eeedff 0,transparent 38%),linear-gradient(#fff,#f8fafc);padding:76px 0 34px">
-    <div class="container" style="text-align:center;max-width:900px">
-      <span class="pill" style="border-color:#ddd9ff;color:#5148ef;background:#f6f5ff">✦ Free forever · No sign-up · Runs in your browser</span>
-      <h1 style="font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.065em;margin:23px 0 18px;font-weight:820">Your QR code.<br/><span style="color:#635bff">Your rules.</span></h1>
-      <p class="muted" style="font-size:clamp(16px,2vw,19px);line-height:1.7;max-width:660px;margin:0 auto">Create beautiful, permanent static QR codes and retail barcodes. Customize every detail, test before you print, and keep your data on your device.</p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a href="#studio" class="btn btn-primary" style="padding:13px 18px">Create a free QR code <span aria-hidden="true">→</span></a><a href="/barcode-generator" class="btn" style="padding:13px 18px">Explore barcode studio</a></div>
-      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:#667085;font-size:12px"><span>✓ Static & non-expiring</span><span>✓ No account needed</span><span>✓ Client-side privacy</span><span>✓ SVG + PNG exports</span></div>
+  <section class="home-hero">
+    <div class="container home-hero__inner">
+      <div class="home-hero__copy">
+        <span class="hero-kicker"><span></span> FREE FOREVER · PRIVATE BY DESIGN</span>
+        <h1>Make it scannable.<br/><em>Make it yours.</em></h1>
+        <p>Create static QR codes and retail barcodes with complete control over content, color and format. Generate, test and export locally in your browser — no account or subscription required.</p>
+        <div class="hero-actions"><a href="#studio" class="btn btn-primary">Open QR studio <span aria-hidden="true">→</span></a><a href="/barcode-generator" class="btn hero-secondary">Explore barcodes</a></div>
+        <div class="hero-proof"><span>✓ Static codes that don't expire</span><span>✓ No content uploads</span><span>✓ SVG + PNG exports</span></div>
+        <div class="hero-shortcuts"><span>QUICK START</span><a href="/wifi-qr-code-generator">Wi-Fi QR</a><a href="/upi-qr-code-generator">UPI QR</a><a href="/vcard-qr-code-generator">Contact card</a><a href="/whatsapp-qr-code-generator">WhatsApp</a></div>
+      </div>
+      <aside class="hero-art" aria-label="QR code creation preview">
+        <div class="hero-art__top"><span><i></i> LOCAL QR ENGINE</span><span>01 / 03</span></div>
+        <div class="hero-art__qr" aria-hidden="true"><svg viewBox="0 0 29 29" role="presentation"><rect width="29" height="29" rx="2" fill="#fff"/><g fill="#171b18"><path d="M2 2h9v9H2zM4 4v5h5V4zM18 2h9v9h-9zM20 4v5h5V4zM2 18h9v9H2zM4 20v5h5v-5z"/><path d="M13 2h3v3h-3zM13 7h3v3h-3zM12 13h3v3h-3zM17 13h3v3h-3zM22 13h2v3h-2zM13 18h3v3h-3zM17 18h3v3h-3zM22 18h5v3h-5zM13 23h3v4h-3zM18 23h3v4h-3zM23 24h4v3h-4z"/></g></svg></div>
+        <div class="hero-art__caption"><span>STATIC QR CODE</span><strong>Ready to share.</strong><small>Your destination is encoded directly in the pattern.</small></div>
+        <div class="hero-art__footer"><span>NO REDIRECTS</span><span>NO EXPIRY TIMER</span><span>ON-DEVICE</span></div>
+      </aside>
     </div>
+    <div class="container hero-stats"><div><strong>100%</strong><span>Browser generated</span></div><div><strong>0</strong><span>Accounts required</span></div><div><strong>SVG + PNG</strong><span>Export formats</span></div><div><strong>2,000</strong><span>Bulk rows supported</span></div></div>
   </section>
+  <div class="studio-intro container"><div><p class="eyebrow">YOUR CREATION WORKSPACE</p><h2>Build your code, your way.</h2><p class="muted">Choose a content type, fine-tune the design and preview before exporting.</p></div><span class="studio-local"><i></i> Processing stays in your browser</span></div>
   <Studio client:load />
   <section class="container" style="padding-top:76px">
     <div style="max-width:680px;margin:0 auto 26px;text-align:center"><p class="eyebrow">Simple workflow</p><h2 style="font-size:32px;letter-spacing:-.045em;margin:8px 0">From idea to scannable in seconds</h2><p class="muted" style="line-height:1.7">No subscriptions, redirect links or external generator APIs.</p></div>
     <HowTo steps={steps} />
   </section>
-  <div class="container" aria-label="Reserved advertising space" style="min-height:280px;padding-top:32px;display:flex;align-items:center;justify-content:center"><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Advertisement</span></div>
+  <div class="container ad-slot" aria-hidden="true"></div>
   <section class="container" style="padding-top:76px">
     <div style="max-width:680px;margin:0 auto 26px;text-align:center"><p class="eyebrow">Static vs dynamic</p><h2 style="font-size:30px;letter-spacing:-.04em;margin:8px 0">A code that belongs to you</h2><p class="muted" style="line-height:1.7">Choose the right QR approach for your use case. Static is ideal when the encoded destination should stay fixed.</p></div>
     <div class="surface" style="overflow:auto"><table style="border-collapse:collapse;width:100%;min-width:580px;font-size:13px"><thead><tr style="background:#f9fafb;text-align:left"><th style="padding:14px 18px">Feature</th><th style="padding:14px 18px;color:#5148ef">BrowserQR static</th><th style="padding:14px 18px">Typical paid dynamic trial</th></tr></thead><tbody>{[['Subscription needed','No','Often required after trial'],['Can the code expire?','No expiry timer on the static code','May depend on subscription'],['Edit destination after printing','No — create a new code','Usually yes, through redirect'],['Scan analytics','Not included','Often included'],['Payload storage','Encoded in the QR itself','Provider redirect URL'],['Privacy','Generated locally in browser','May involve provider account/data']].map((row) => <tr style="border-top:1px solid #eaecf0"><td style="padding:13px 18px;font-weight:650">{row[0]}</td><td style="padding:13px 18px">{row[1]}</td><td style="padding:13px 18px;color:#667085">{row[2]}</td></tr>)}</tbody></table></div>
   </section>
-  <div class="container" aria-label="Reserved advertising space" style="min-height:280px;padding-top:32px;display:flex;align-items:center;justify-content:center"><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Advertisement</span></div>
+  <div class="container ad-slot" aria-hidden="true"></div>
   <section class="container" style="padding-top:76px"><div style="max-width:680px;margin:0 auto 26px;text-align:center"><p class="eyebrow">Learning centre</p><h2 style="font-size:30px;letter-spacing:-.04em;margin:8px 0">Make every QR code work in the real world</h2><p class="muted" style="line-height:1.7">Explore practical guides to print sizing, accessibility, static-code privacy and payment or Wi-Fi payloads.</p></div><div class="surface" style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"><div><strong><a href="/guides/qr-print-size-dpi">Print size and DPI</a></strong><p class="muted">Choose dimensions, preserve quiet zones and test a physical proof.</p></div><div><strong><a href="/guides/qr-contrast-wcag">Contrast and WCAG</a></strong><p class="muted">Use strong luminance contrast and accessible alternatives.</p></div><div><strong><a href="/guides/static-vs-dynamic-qr-security">Static vs dynamic security</a></strong><p class="muted">Understand redirects, privacy and long-term dependencies.</p></div><div><strong><a href="/guides/upi-wifi-qr-formatting">UPI and Wi-Fi formatting</a></strong><p class="muted">Check payload fields, escaping and safe sharing.</p></div><p style="grid-column:1/-1;margin:0"><a class="btn" href="/guides/">Browse all educational guides →</a></p></div></section>
   <section class="container" style="padding-top:76px"><div style="max-width:680px;margin:0 auto 26px;text-align:center"><p class="eyebrow">FAQ</p><h2 style="font-size:30px;letter-spacing:-.04em;margin:8px 0">Frequently asked questions</h2></div><FAQ items={faqs} /></section>
 </BaseLayout>
