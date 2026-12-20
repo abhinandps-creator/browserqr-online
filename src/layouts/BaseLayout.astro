@@ -13,11 +13,7 @@ const schema = {
 ---
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta name="google-adsense-account" content="ca-pub-0162609664782344" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344"
-      crossorigin="anonymous"></script>
-    <meta charset="UTF-8" />
+  <head><meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="generator" content={Astro.generator} />
@@ -39,7 +35,8 @@ const schema = {
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <slot name="head" />
-      </head>
+          <script is:inline src="/cookie-consent.js" defer></script>
+  </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header style="background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border-bottom:1px solid #eaecf0;position:sticky;top:0;z-index:30">
@@ -79,6 +76,5 @@ const schema = {
       </div>
       <div class="container" style="padding:14px 0;border-top:1px solid #f0f1f3"><p class="muted" style="font-size:12px;margin:0">© {new Date().getFullYear()} BrowserQR.online. All rights reserved.</p></div>
     </footer>
-  <script is:inline src="/cookie-consent.js" defer></script>
   </body>
 </html>
