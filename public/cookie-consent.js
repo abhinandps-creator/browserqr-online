@@ -106,18 +106,5 @@
     }
   };
 
-  const ADSTERRA_SRC = "https://abscloud.org/1/536e29a04e018e4afd716c8771288574";
-  const loadAdvertising = () => {
-    if (!read()?.marketing || document.querySelector('script[data-adsterra-consent]')) return;
-    const script = document.createElement('script');
-    script.setAttribute('data-cfasync', 'false');
-    script.setAttribute('data-adsterra-consent', 'true');
-    script.src = ADSTERRA_SRC;
-    document.head.appendChild(script);
-  };
-  window.addEventListener('cookieconsent:updated', (event) => {
-    if (event.detail?.marketing) loadAdvertising();
-    else if (document.querySelector('script[data-adsterra-consent]')) window.location.reload();
-  });
-  if (read()?.marketing) loadAdvertising();
+
 })();
