@@ -15,4 +15,11 @@ Allow: /
 User-agent: *
 Allow: /
 Disallow: /404
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://browserqr.online/sitemap-index.xml
